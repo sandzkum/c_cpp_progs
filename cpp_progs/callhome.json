@@ -1,0 +1,336 @@
+{
+    "agent": "StorageProtect_agent",
+    "api_key": "StorageProtect_some_detail_abc#@",
+    "private_key": "StorageProtect_some_detail_def*$",
+    "target_space": "dev",
+    "asset": "5725-X15", /* release-code-name */
+    "asset_id": "3a.65.b3.1b.65.02.f1.11.9e.ca.e4.1f.13.ed.de.aa",
+    "asset_type": "StorageProtect",
+    "asset_vendor": "IBM",
+    "asset_virtual_id": "3a.65.b3.1b.65.02.f1.11.9e.ca.e4.1f.13.ed.de.aa",
+    "country_code": "US",
+    "event_id": 
+
+"IBM_chc_event_StorageProtect_release_code_name_3a.65.b3.1b.65.02.f1.11.9e.ca.e4.1f.13.ed.de.aa_daily_report_1537510470429", 
+    "event_time": "2026-02-17 22:33:22",
+    "event_time_ms": 1589859202,
+    "local_event_time": "Mon May 18 2026 22:33:19 GMT",
+    "software_level": {
+        "name": "storage_protect",
+        "vrmf": "8.3.0.1"
+    },
+    "type": "eccnext_apisv1s",
+    "version": "1.0.0.1",
+    "analytics_event_source_type": "asset_event",
+    "analytics_type": "5725-X15", /* release-code-name */
+    "analytics_instance": "3a.65.b3.1b.65.02.f1.11.9e.ca.e4.1f.13.ed.de.aa",
+    "analytics_virtual_id": "3a.65.b3.1b.65.02.f1.11.9e.ca.e4.1f.13.ed.de.aa",
+    "analytics_group": "Storage",
+    "analytics_category": "Protect",
+    "events": [
+        {
+            "header": {
+                "event_id": "service_asset_event_SP-FLEET__67e56b86-c32f-4dc2-9290-7d6ea24e556e",
+                "event_time": "2026-02-05T07:05:31Z",
+                "event_time_ms": 1770275131000,
+                "event_type": "service"
+            },
+            "body": {
+                "customer": "<ORG>",
+                "component": "SP/FLEET",
+                "code": "SP_FLEET_SUMMARY",
+                "fault": "none",
+                "context": {
+                    "origin": 2,
+                    "timestamp": 1770275131000,
+                    "transid": 1770275131000
+                },
+                "contact_email": "storage_support@company_name.com",
+                "contact_phone": "631-234-1234",
+                "contact_name": "Name LastName",
+                "contact_address": "Bangalore",
+                "description": "Consolidated daily ingest, capacity, and licensing snapshot for SP fleet",
+                "payload": {
+                    "overview": {
+                        "data_collected_date": "2026-02-23",
+                        "server_count": 1,
+                        "client_count": 1552
+                    },
+                    "inventory": {
+                        "servers_from_html": [
+                            {
+                                "name": "ISPBAR14",
+                                "platform": "Linux/x86_64",
+                                "version_str": "8.2.0",
+                                "clients": 1552,
+                                "serial": "78-12345",
+                                "type": "3737-39299"
+                            },
+                            {
+                                "name": "ISPBAR16",
+                                "platform": "Linux/x86_64",
+                                "version_str": "8.2.0",
+                                "clients": 1552,
+                                "serial": "78-12346",
+                                "type": "3737-39300"
+                            }
+                        ],
+                        "dashboard_per_server": [
+                            {
+                                "name": "ISPBAR14",
+                                "daily_ingest_max_tb": 47.82,
+                                "daily_ingest_avg_tb": 37.11,
+                                "db_alloc_gb": 5115.0,
+                                "db_used_gb": 3734.0,
+                                "devclass_est_capacity_tb": 23354.32,
+                                "devclass_pct_utilized": 9.3,
+                                "directory_est_capacity_tb": 289.92,
+                                "directory_pct_utilized": 32.0,
+                                "primary_total_used_tb": 2264.73,
+                                "blueprint_ingest": "Large",
+                                "blueprint_db": "Medium",
+                                "blueprint_data": "Large"
+                            },
+                            {
+                                "name": "ISPBAR16",
+                                "daily_ingest_max_tb": 79.65,
+                                "daily_ingest_avg_tb": 64.55,
+                                "db_alloc_gb": 5295.0,
+                                "db_used_gb": 3996.0,
+                                "devclass_est_capacity_tb": 33747.39,
+                                "devclass_pct_utilized": 5.8,
+                                "directory_est_capacity_tb": 310.9,
+                                "directory_pct_utilized": 35.7,
+                                "primary_total_used_tb": 2068.34,
+                                "blueprint_ingest": "Large",
+                                "blueprint_db": "Large",
+                                "blueprint_data": "Large"
+                            },
+                            {
+                                "name": "ISPBAR18",
+                                "daily_ingest_max_tb": 76.42,
+                                "daily_ingest_avg_tb": 65.45,
+                                "db_alloc_gb": 5295.0,
+                                "db_used_gb": 1431.0,
+                                "devclass_est_capacity_tb": 18451.55,
+                                "devclass_pct_utilized": 11.7,
+                                "directory_est_capacity_tb": null,
+                                "directory_pct_utilized": null,
+                                "primary_total_used_tb": 2158.83,
+                                "blueprint_ingest": "Large",
+                                "blueprint_db": "Large",
+                                "blueprint_data": "Large"
+                            },
+                            {
+                                "name": "ISPGOU15",
+                                "daily_ingest_max_tb": 30.76,
+                                "daily_ingest_avg_tb": 21.71,
+                                "db_alloc_gb": 5297.0,
+                                "db_used_gb": 1887.0,
+                                "devclass_est_capacity_tb": 4291.45,
+                                "devclass_pct_utilized": 12.4,
+                                "directory_est_capacity_tb": 300.91,
+                                "directory_pct_utilized": 25.1,
+                                "primary_total_used_tb": 607.67,
+                                "blueprint_ingest": "Medium",
+                                "blueprint_db": "Large",
+                                "blueprint_data": "Medium"
+                            },
+                            {
+                                "name": "ISPGOU17",
+                                "daily_ingest_max_tb": 15.13,
+                                "daily_ingest_avg_tb": 13.52,
+                                "db_alloc_gb": 5297.0,
+                                "db_used_gb": 1752.0,
+                                "devclass_est_capacity_tb": 6449.1,
+                                "devclass_pct_utilized": 5.9,
+                                "directory_est_capacity_tb": 240.93,
+                                "directory_pct_utilized": 9.6,
+                                "primary_total_used_tb": 403.63,
+                                "blueprint_ingest": "Medium",
+                                "blueprint_db": "Large",
+                                "blueprint_data": "Medium"
+                            },
+                            {
+                                "name": "TSMEDW_GOUGH",
+                                "daily_ingest_max_tb": 73.72,
+                                "daily_ingest_avg_tb": 9.48,
+                                "db_alloc_gb": 746.0,
+                                "db_used_gb": 272.0,
+                                "devclass_est_capacity_tb": 4823.78,
+                                "devclass_pct_utilized": 23.7,
+                                "directory_est_capacity_tb": null,
+                                "directory_pct_utilized": null,
+                                "primary_total_used_tb": 1143.24,
+                                "blueprint_ingest": "Small",
+                                "blueprint_db": "Small",
+                                "blueprint_data": "Large"
+                            }
+                        ]
+                    },
+                    "licensing": {
+                        "backend": {
+                            "per_server": [
+                                {
+                                    "server": "ISPBAR14",
+                                    "licenses_tb": 1865.58,
+                                    "archive_tb": 171.33,
+                                    "occupancy_tb": 2286.07,
+                                    "reporting_date": "2026-02-23"
+                                },
+                                {
+                                    "server": "ISPBAR16",
+                                    "licenses_tb": 1724.35,
+                                    "archive_tb": 290.95,
+                                    "occupancy_tb": 2173.98,
+                                    "reporting_date": "2026-02-23"
+                                },
+                                {
+                                    "server": "ISPBAR18",
+                                    "licenses_tb": 2119.08,
+                                    "archive_tb": 72.54,
+                                    "occupancy_tb": 2176.75,
+                                    "reporting_date": "2026-02-23"
+                                },
+                                {
+                                    "server": "ISPGOU15",
+                                    "licenses_tb": 552.24,
+                                    "archive_tb": 93.57,
+                                    "occupancy_tb": 611.6,
+                                    "reporting_date": "2026-02-23"
+                                },
+                                {
+                                    "server": "ISPGOU17",
+                                    "licenses_tb": 326.49,
+                                    "archive_tb": 82.84,
+                                    "occupancy_tb": 408.18,
+                                    "reporting_date": "2026-02-23"
+                                },
+                                {
+                                    "server": "TSMEDW_GOUGH",
+                                    "licenses_tb": 1103.4,
+                                    "archive_tb": 33.36,
+                                    "occupancy_tb": 1145.2,
+                                    "reporting_date": "2026-02-23"
+                                }
+                            ],
+                            "totals": {
+                                "licenses_tb": 7691.14,
+                                "archive_tb": 744.59,
+                                "occupancy_tb": 8801.78
+                            }
+                        },
+                        "frontend": {
+                            "by_workload": [
+                                {
+                                    "workload": "B/A Client",
+                                    "frontend_tb": 1533.07,
+                                    "clients_detected": 2790,
+                                    "active_clients_quarter": 2340
+                                },
+                                {
+                                    "workload": "Unknown",
+                                    "frontend_tb": 146.61,
+                                    "clients_detected": 50,
+                                    "active_clients_quarter": 44
+                                },
+                                {
+                                    "workload": "Oracle",
+                                    "frontend_tb": 4.96,
+                                    "clients_detected": 68,
+                                    "active_clients_quarter": 50
+                                },
+                                {
+                                    "workload": "MSSQL",
+                                    "frontend_tb": 4.73,
+                                    "clients_detected": 26,
+                                    "active_clients_quarter": 21
+                                },
+                                {
+                                    "workload": "Domino",
+                                    "frontend_tb": 1.07,
+                                    "clients_detected": 2,
+                                    "active_clients_quarter": 0
+                                },
+                                {
+                                    "workload": "DB2",
+                                    "frontend_tb": 0.77,
+                                    "clients_detected": 104,
+                                    "active_clients_quarter": 93
+                                },
+                                {
+                                    "workload": "SP4VE",
+                                    "frontend_tb": 0.0,
+                                    "clients_detected": 7,
+                                    "active_clients_quarter": 0
+                                }
+                            ],
+                            "totals": {
+                                "frontend_tb": 1691.21,
+                                "clients": 3047,
+                                "active_quarter": 2548
+                            }
+                        }
+                    },
+                    "security": {
+                        "password_settings": {
+                            "authentication": "ON",
+                            "password_expiration_days": 90,
+                            "min_password_length": 8,
+                            "invalid_password_limit": 5
+                        },
+                        "log_retention": {
+                            "server_name": "180",
+                            "summary_retention_days": 180.0,
+                            "activity_log_retention_days": 1.0
+                        },
+                        "db_backup_details": {
+                            "server_name": "2026-02-23",
+                            "collection_date": "2026-02-23 02:46:17",
+                            "most_recent_backup": "0",
+                            "age_days": 30.0,
+                            "backup_count": 0,
+                            "protect_master_key": false
+                        }
+                    },
+                    "version_currency": {
+                        "client_server_buckets": {
+                            "cvrls": [
+                                130,
+                                0,
+                                0,
+                                1411,
+                                11
+                            ],
+                            "cvrls_m": [
+                                914,
+                                386,
+                                672,
+                                491,
+                                0
+                            ],
+                            "cvrls_q": [
+                                940,
+                                387,
+                                679,
+                                493,
+                                0
+                            ],
+                            "cvrls_y": [
+                                1011,
+                                430,
+                                808,
+                                621,
+                                0
+                            ]
+                        },
+                        "client_versions_by_platform": {
+                            "labels": [],
+                            "datasets": []
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

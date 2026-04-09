@@ -1,0 +1,81 @@
+
+/*
+Here is a C implementation of a random number generator with no repeats within a window of size N.
+ The generator outputs numbers in a shuffled sequence of [1..N], and when the current window is exhausted, it reshuffles to start anew.
+*/
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+typedef struct
+{
+    int N;
+    int *arr;  // Array holding numbers 1 to N shuffled
+    int index; // Current index in the window
+} RandomNoUniqueWindow;
+
+void swap(int *a, int *b)
+{
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+void shuffle(int *arr, int n)
+{
+    for (int i = n - 1; i > 0; i--)
+    {
+        int j = rand() % (i + 1);
+        swap(&arr[i], &arr[j]);
+    }
+}
+
+void init(RandomNoUniqueWindow *rng, int N)
+{
+    rng->N = N;
+    rng->arr = malloc(sizeof(int) * N);
+    rng->index = 0;
+
+    for (int i = 0; i < N; i++)
+        rng->arr[i] = i + 1;
+
+    shuffle(rng->arr, N);
+}
+
+int nextNumber(RandomNoUniqueWindow *rng)
+{
+    if (rng->index == rng->N)
+    {
+        // Window exhausted, reshuffle and restart
+        shuffle(rng->arr, rng->N);
+        rng->index = 0;
+    }
+    return rng->arr[rng->index++];
+}
+
+void freeRNG(RandomNoUniqueWindow *rng)
+{
+    free(rng->arr);
+}
+
+// Example usage
+int main()
+{
+    srand(time(NULL));
+    int N = 4;
+    RandomNoUniqueWindow rng;
+    init(&rng, N);
+
+    // Generate 3 * N numbers showing 3 complete windows
+    for (int i = 0; i < 3 * N; i++)
+    {
+        int num = nextNumber(&rng);
+        printf("%d ", num);
+        if ((i + 1) % N == 0)
+            printf("| ");
+    }
+    printf("\n");
+
+    freeRNG(&rng);
+    return 0;
+}

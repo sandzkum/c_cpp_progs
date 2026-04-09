@@ -1,0 +1,109 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+#define MAX_BUDDY 20      // Maximum depth (for up to 2^19-sized memory)
+#define MAX_BLOCKS 100    // Maximum number of blocks for each size
+
+typedef struct {
+    int lb, ub;
+} Pair;
+
+typedef struct {
+    int size;
+    int max_level;
+    int count[MAX_BUDDY];         // Number of blocks in each buddy list
+    Pair arr[MAX_BUDDY][MAX_BLOCKS] ; // The buddy lists
+} Buddy;
+
+// Utility: log base 2 ceiling
+int log2_ceil(int n) {
+    int p = 0;
+    int pow2 = 1;
+    while(pow2 < n) {
+        pow2 <<= 1;
+        p++;
+    }
+    return p;
+}
+
+// Initialize Buddy system
+void init_buddy(Buddy *buddy, int s) {
+    buddy->size = s;
+    buddy->max_level = log2_ceil(s);
+    for (int i = 0; i <= buddy->max_level; i++)
+        buddy->count[i] = 0;
+    // Initially, only largest block is free
+    buddy->arr[buddy->max_level][0].lb = 0;
+    buddy->arr[buddy->max_level][0].ub = s-1;
+    buddy->count[buddy->max_level] = 1;
+}
+
+// Prints and removes the block at arr[level][0]
+Pair remove_block(Buddy *buddy, int level) {
+    Pair result = buddy->arr[level][0];
+    // Shift all elements left
+    for (int i = 1; i < buddy->count[level]; i++) {
+        buddy->arr[level][i-1] = buddy->arr[level][i];
+    }
+    buddy->count[level]--;
+    return result;
+}
+
+void add_block(Buddy *buddy, int level, Pair p) {
+    int index  = buddy->count[level]++;
+    buddy->arr[level][index] = p;
+}
+
+// Allocation function
+void allocate(Buddy *buddy, int s) {
+    int x = log2_ceil(s);
+
+    Pair temp;
+    // If block of size 2^x is available
+    if (buddy->count[x] > 0) {
+        temp = remove_block(buddy, x);
+        printf("Memory from %d to %d allocated\n", temp.lb, temp.ub);
+        return;
+    }
+
+    // Look for a bigger block
+    int i;
+    for (i = x+1; i <= buddy->max_level; i++) {
+        if (buddy->count[i] > 0)
+            break;
+    }
+
+    // If not found
+    if (i > buddy->max_level) {
+        printf("Sorry, failed to allocate memory\n");
+        return;
+    }
+
+    // Split larger blocks
+    temp = remove_block(buddy, i);
+    i--;
+    for (; i >= x; i--) {
+        int mid = temp.lb + (temp.ub - temp.lb) / 2;
+        Pair p1 = {temp.lb, mid};
+        Pair p2 = {mid+1, temp.ub};
+        add_block(buddy, i, p1);
+        add_block(buddy, i, p2);
+        temp = remove_block(buddy, i);   // Get one of the halves for further splitting
+    }
+    printf("Memory from %d to %d allocated\n", temp.lb, temp.ub);
+}
+
+// Demo usage, like the Java main()
+int main() {
+    int initialMemory = 128;
+    Buddy buddy;
+    init_buddy(&buddy, initialMemory);
+
+    allocate(&buddy, 32);
+    allocate(&buddy, 7);
+    allocate(&buddy, 64);
+    allocate(&buddy, 56);
+
+    return 0;
+}
